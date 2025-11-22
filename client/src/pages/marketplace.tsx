@@ -6,17 +6,20 @@ import { cn } from "@/lib/utils";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Filter, ArrowUpDown, Search } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { SchedulingModal } from "@/components/SchedulingModal";
+import { format } from "date-fns";
 
 // Import generated avatars
 import avatar1 from "@assets/generated_images/professional_executive_portrait_man.png";
 import avatar2 from "@assets/generated_images/professional_executive_portrait_woman.png";
 import avatar3 from "@assets/generated_images/professional_executive_portrait_older_man.png";
 
-const AVATARS = [avatar1, avatar2, avatar3, avatar2, avatar1]; // Mapping loosely to IDs
+const AVATARS = [avatar1, avatar2, avatar3, avatar2, avatar1]; 
 
 export default function MarketplacePage() {
   const [selectedUser, setSelectedUser] = useState<typeof USERS[0] | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [isSchedulingOpen, setIsSchedulingOpen] = useState(false);
   const { toast } = useToast();
 
   const handleSelectUser = (user: typeof USERS[0]) => {
@@ -25,10 +28,16 @@ export default function MarketplacePage() {
   };
 
   const handleRequestInterview = () => {
+    // Instead of just toasting, open the scheduling modal
+    setIsSchedulingOpen(true);
+  };
+
+  const handleScheduleConfirm = (date: Date, time: string) => {
+    setIsSchedulingOpen(false);
     setIsOpen(false);
     toast({
-        title: "Request Sent",
-        description: `We've notified ${selectedUser?.name}. They will review your dossier shortly.`,
+        title: "Interview Confirmed",
+        description: `Scheduled with ${selectedUser?.name} on ${format(date, "MMM do")} at ${time}.`,
         duration: 5000,
     });
   };
@@ -190,13 +199,23 @@ export default function MarketplacePage() {
                             onClick={handleRequestInterview}
                             className="bg-primary text-white px-8 py-4 text-xs tracking-widest uppercase hover:bg-primary/90 transition-colors active:scale-[0.98] transform"
                         >
-                            Request Interview
+                            Schedule Interview
                         </button>
                     </div>
                 </div>
             )}
         </SheetContent>
       </Sheet>
+
+      {/* Scheduling Modal */}
+      {selectedUser && (
+        <SchedulingModal 
+            isOpen={isSchedulingOpen}
+            onClose={() => setIsSchedulingOpen(false)}
+            onConfirm={handleScheduleConfirm}
+            executiveName={selectedUser.name}
+        />
+      )}
     </Layout>
   );
 }

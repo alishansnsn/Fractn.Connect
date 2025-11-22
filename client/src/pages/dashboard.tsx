@@ -75,6 +75,7 @@ export default function DashboardPage() {
 
              <div className="pt-4">
                 <Link href="/marketplace">
+                    {/* @ts-ignore */}
                     <a className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary border-b border-primary pb-1 hover:opacity-70 transition-opacity">
                         View All Activity <ArrowRight className="w-3 h-3" />
                     </a>
@@ -85,9 +86,9 @@ export default function DashboardPage() {
         <div className="border border-stone p-8 bg-surface/30">
             <h3 className="font-serif text-xl text-primary mb-6">Quick Actions</h3>
             <div className="space-y-4">
-                <Link href="/marketplace">
+                <Link href="/create-brief">
                     <button className="w-full flex items-center justify-between p-4 bg-canvas border border-stone hover:border-primary transition-all group text-left">
-                        <span className="text-sm font-medium text-primary">Find Talent</span>
+                        <span className="text-sm font-medium text-primary">Create Brief</span>
                         <Plus className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
                     </button>
                 </Link>
@@ -110,5 +111,4 @@ export default function DashboardPage() {
   );
 }
 
-// Missing imports fix
 import { FileText, MessageSquare } from "lucide-react";

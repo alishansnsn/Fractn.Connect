@@ -48,6 +48,7 @@ export function Sidebar() {
           const isActive = location === item.href;
           return (
             <Link key={item.href} href={item.href}>
+              {/* @ts-ignore */}
               <a className={cn(
                 "flex items-center justify-between px-4 py-3 text-sm font-medium transition-all duration-300 relative group rounded-sm",
                 isActive ? "text-primary bg-stone/20" : "text-muted-foreground hover:text-primary hover:bg-surface"
