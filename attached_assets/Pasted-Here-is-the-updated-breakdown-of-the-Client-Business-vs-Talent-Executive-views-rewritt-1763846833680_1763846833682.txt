@@ -1,0 +1,90 @@
+Here is the updated breakdown of the **Client (Business)** vs. **Talent (Executive)** views, rewritten to reflect the new **Hybrid Model** where Talent can actively apply to "Mandates" (jobs) without lowering the platform's premium status.
+
+---
+
+### **1. The Cheat Sheet (Quick Comparison)**
+
+| Feature | **Client View (The Business)** | **Talent View (The Executive)** |
+| :--- | :--- | :--- |
+| **Primary Goal** | Solve a business problem (Hiring). | Monetize expertise (Access & Deployment). |
+| **Dashboard Name** | **"The Briefing Room"** | **"Status Report"** |
+| **Key Action** | Searching Talent & Reviewing Proposals. | Reviewing "Mandates" (Deals) & Submitting Candidacy. |
+| **Financial View** | **"Financials"** (Invoices & Escrow). | **"The Vault"** (Earnings & Payouts). |
+| **Relationship** | Managing the bench. | Managing the portfolio. |
+| **Psychology** | "Find me the best solution." | "Give me access to the best deal flow." |
+
+---
+
+### **2. The Sidebar Navigation**
+*The navigation defines the workflow for each user type.*
+
+#### **Client Sidebar (The Command Center)**
+1.  **Briefing Room:** High-level overview of active hires, spend, and pending actions.
+2.  **Talent Search:** The engine to find Executives AND the inbox for **"Inbound Proposals"** (applicants).
+3.  **Active Leaders:** Management of current active contracts.
+4.  **Financials:** History of invoices and Escrow releases.
+5.  **Company Settings:** Billing details and team permissions.
+
+#### **Talent Sidebar (The Portfolio Manager)**
+1.  **Overview:** Profile visibility status and income projection.
+2.  **Opportunities:** The **"Deal Board"** (Open roles they can apply for).
+3.  **Engagements:** Active client contracts and monthly deliverables.
+4.  **The Vault:** Wallet, Payout history, and Tax documents.
+5.  **Profile:** The "Dossier" editor (CV, Rates, Availability).
+
+---
+
+### **3. The Dashboard (Home Screen)**
+
+#### **Client: "The Briefing Room"**
+* **Vibe:** Operational Control.
+* **What they see:**
+    * **Spend Meter:** "Total deployed capital this month: $12,000."
+    * **Action Items:** "Review 3 Inbound Proposals for CFO Role" or "Approve October Report for Sarah J."
+    * **Team Grid:** A snapshot of who is currently working for them.
+* **Visual Focus:** Data visualization (Bar charts) and Task completion.
+
+#### **Talent: "Status Report"**
+* **Vibe:** Personal Brand & Deal Flow.
+* **What they see:**
+    * **Market Pulse:** "4 New Mandates match your portfolio."
+    * **Proposal Status:** "TechFlow Inc: **Under Review**."
+    * **Earnings:** "Projected Revenue: $8,500."
+* **Visual Focus:** Alerts and Opportunity matching.
+
+---
+
+### **4. The Marketplace Interaction (The Core Loop)**
+*This is where the "Quiet Luxury" mechanics prevent the "Bidding War" feel.*
+
+#### **Client View: "The Search & Queue"**
+* **Interface:** A Filtering Engine + A Kanban Board.
+* **Outbound (Search):** They filter by Role/Stage/Rate and view "Dossiers" to request interviews.
+* **Inbound (Queue):** They see a list of **"Proposals"** from Talent who applied.
+    * *Card Detail:* "A. Marcus submitted a proposal for $7,500/mo."
+* **Interaction:** They click **[ Accept Interview ]** or **[ Pass ]**.
+
+#### **Talent View: "The Opportunity Board"**
+* **Interface:** A Curated Ledger (Investment Deal Flow).
+* **The List:** They see "Open Mandates" (e.g., "Series B SaaS needs Interim CFO").
+* **The Friction (Anti-Bid):**
+    * **Blind Bids:** They cannot see what other Executives are charging.
+    * **Rate Enforcement:** If they try to bid $3k on a $8k role, the system warns them to maintain premium pricing.
+    * **Language:** They do not "Apply"; they **"Submit Candidacy."**
+* **Interaction:** They write a strategic cover note and propose a monthly retainer.
+
+---
+
+### **5. The Financial & Contract View**
+
+#### **Client View: "The Payer"**
+* **Escrow Management:** They see funds explicitly "Held in Escrow."
+* **Control:** They have a **[ Release Funds ]** button at the end of the month. This ensures they only pay if the strategic goals were met.
+* **Invoices:** Automated PDF generation for their accounting team.
+
+#### **Talent View: "The Earner"**
+* **Deliverables:** A simple input form to log "Key Wins" (not hour-by-hour tracking) to justify the retainer.
+* **Payout Status:**
+    * *Pending:* Money held in Escrow.
+    * *Available:* Money released to their bank.
+* **Rate Setting:** Only the Talent view has the UI to *set* the price. The Client view only *sees* the final price.

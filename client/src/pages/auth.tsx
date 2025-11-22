@@ -9,12 +9,20 @@ export default function AuthPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (selectedRole === "client") {
-      setLocation("/dashboard");
-    } else if (selectedRole === "talent") {
-      setLocation("/onboarding");
+    
+    if (selectedRole) {
+        // Persist role for the mockup session
+        localStorage.setItem("user_role", selectedRole);
+
+        if (selectedRole === "client") {
+            setLocation("/dashboard");
+        } else {
+            // Talent goes to their status report (dashboard)
+            setLocation("/dashboard");
+        }
     } else {
-        // Default fallback
+        // Default
+        localStorage.setItem("user_role", "client");
         setLocation("/dashboard");
     }
   };
@@ -88,7 +96,8 @@ export default function AuthPage() {
 
             <button 
                 type="submit"
-                className="w-full bg-primary text-white py-4 text-sm tracking-widest uppercase hover:bg-primary/90 transition-colors duration-300"
+                disabled={!selectedRole}
+                className="w-full bg-primary text-white py-4 text-sm tracking-widest uppercase hover:bg-primary/90 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Enter
             </button>

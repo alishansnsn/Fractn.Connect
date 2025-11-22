@@ -8,28 +8,52 @@ import {
   Settings, 
   FolderOpen,
   LogOut,
-  Bell
+  Bell,
+  Briefcase,
+  Wallet,
+  UserCircle
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useState, useEffect } from "react";
 
 export function Sidebar() {
   const [location, setLocation] = useLocation();
   const { toast } = useToast();
+  const [role, setRole] = useState<"client" | "talent">("client");
 
-  const navItems = [
+  useEffect(() => {
+    // Read role from localStorage (set by AuthPage)
+    const storedRole = localStorage.getItem("user_role") as "client" | "talent";
+    if (storedRole) setRole(storedRole);
+  }, []);
+
+  const clientNavItems = [
     { label: "Briefing Room", href: "/dashboard", icon: LayoutDashboard },
-    { label: "Marketplace", href: "/marketplace", icon: Users },
+    { label: "Talent Search", href: "/marketplace", icon: Users },
     { label: "Active Leaders", href: "/contracts", icon: FileText },
+    { label: "Financials", href: "/financials", icon: Wallet },
     { label: "Inbox", href: "/messages", icon: MessageSquare, badge: 1 },
     { label: "Documents", href: "/documents", icon: FolderOpen },
     { label: "Settings", href: "/settings", icon: Settings },
   ];
+
+  const talentNavItems = [
+    { label: "Status Report", href: "/dashboard", icon: LayoutDashboard },
+    { label: "Opportunities", href: "/opportunities", icon: Briefcase, badge: 4 },
+    { label: "Engagements", href: "/contracts", icon: FileText },
+    { label: "The Vault", href: "/financials", icon: Wallet },
+    { label: "Inbox", href: "/messages", icon: MessageSquare, badge: 1 },
+    { label: "Profile", href: "/profile", icon: UserCircle },
+  ];
+
+  const navItems = role === "client" ? clientNavItems : talentNavItems;
 
   const handleLogout = () => {
     toast({
       title: "Logged out",
       description: "You have been successfully logged out.",
     });
+    localStorage.removeItem("user_role");
     setLocation("/");
   };
 
@@ -77,11 +101,17 @@ export function Sidebar() {
         <div className="flex items-center justify-between gap-3 p-4 rounded-md hover:bg-surface transition-colors cursor-pointer group">
             <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-sm bg-stone/30 flex items-center justify-center border border-stone">
-                    <span className="font-serif text-xs font-bold text-primary">JP</span>
+                    <span className="font-serif text-xs font-bold text-primary">
+                        {role === "client" ? "JP" : "AV"}
+                    </span>
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-xs font-medium text-primary">James Preston</span>
-                    <span className="text-[10px] text-muted-foreground">Client Account</span>
+                    <span className="text-xs font-medium text-primary">
+                        {role === "client" ? "James Preston" : "Alexander Vane"}
+                    </span>
+                    <span className="text-[10px] text-muted-foreground capitalize">
+                        {role} Account
+                    </span>
                 </div>
             </div>
             <button onClick={handleLogout} className="text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-destructive transition-all">

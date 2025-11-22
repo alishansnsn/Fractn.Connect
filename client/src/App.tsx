@@ -13,6 +13,9 @@ import MessagesPage from "@/pages/messages";
 import SettingsPage from "@/pages/settings";
 import DocumentsPage from "@/pages/documents";
 import CreateBriefPage from "@/pages/create-brief";
+import FinancialsPage from "@/pages/financials";
+import OpportunitiesPage from "@/pages/opportunities";
+import ProfilePage from "@/pages/profile";
 
 function Router() {
   return (
@@ -26,6 +29,9 @@ function Router() {
       <Route path="/documents" component={DocumentsPage} />
       <Route path="/settings" component={SettingsPage} />
       <Route path="/create-brief" component={CreateBriefPage} />
+      <Route path="/financials" component={FinancialsPage} />
+      <Route path="/opportunities" component={OpportunitiesPage} />
+      <Route path="/profile" component={ProfilePage} />
       <Route component={NotFound} />
     </Switch>
   );

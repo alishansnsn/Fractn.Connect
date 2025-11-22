@@ -173,3 +173,81 @@ export const RECENT_ACTIVITY = [
     time: "Yesterday"
   }
 ];
+
+export const MANDATES = [
+  {
+    id: 1,
+    title: "Interim CFO for Series B SaaS",
+    company: "TechFlow Inc",
+    industry: "Fintech",
+    budget: "$8,000 - $12,000 / mo",
+    commitment: "20 hrs / week",
+    description: "We are looking for a strategic CFO to guide us through our upcoming Series B raise. Must have experience with SaaS metrics and dealing with Tier 1 VCs.",
+    posted: "2 days ago",
+    status: "Open"
+  },
+  {
+    id: 2,
+    title: "Fractional CMO - Rebrand",
+    company: "Velour Luxury",
+    industry: "Consumer Goods",
+    budget: "$9,000 / mo",
+    commitment: "15 hrs / week",
+    description: "Seeking a visionary marketing leader to oversee our complete brand refresh and D2C strategy.",
+    posted: "5 days ago",
+    status: "Open"
+  },
+  {
+    id: 3,
+    title: "Technical Advisor (AI/ML)",
+    company: "DataMind",
+    industry: "Enterprise AI",
+    budget: "$15,000 / mo",
+    commitment: "10 hrs / week",
+    description: "Need deep technical expertise to audit our current ML infrastructure and suggest scalability improvements.",
+    posted: "1 week ago",
+    status: "Under Review"
+  }
+];
+
+export const PROPOSALS = [
+  {
+    id: 1,
+    mandateId: 1,
+    mandateTitle: "Interim CFO for Series B SaaS",
+    talentName: "Alexander Vane",
+    rate: 8500,
+    status: "Under Review",
+    date: "Oct 24, 2024"
+  },
+  {
+    id: 2,
+    mandateId: 3,
+    mandateTitle: "Technical Advisor (AI/ML)",
+    talentName: "Sarah Chen",
+    rate: 14000,
+    status: "Shortlisted",
+    date: "Oct 22, 2024"
+  }
+];
+
+export const FINANCIALS = {
+  client: {
+    totalSpent: 45000,
+    escrowBalance: 12000,
+    invoices: [
+      { id: "INV-2024-001", date: "Oct 01, 2024", amount: 8500, status: "Paid", recipient: "Alexander Vane" },
+      { id: "INV-2024-002", date: "Sep 01, 2024", amount: 8500, status: "Paid", recipient: "Alexander Vane" },
+      { id: "INV-2024-003", date: "Aug 01, 2024", amount: 8500, status: "Paid", recipient: "Alexander Vane" }
+    ]
+  },
+  talent: {
+    totalEarned: 128000,
+    pendingPayout: 8500,
+    projectedRevenue: 25500,
+    payouts: [
+      { id: "PAY-2024-10", date: "Oct 05, 2024", amount: 8500, status: "Processed", client: "TechFlow Inc" },
+      { id: "PAY-2024-09", date: "Sep 05, 2024", amount: 8500, status: "Processed", client: "TechFlow Inc" }
+    ]
+  }
+};
