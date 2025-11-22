@@ -1,25 +1,51 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { USERS } from "@/lib/dummyData";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from "@/components/ui/sheet";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Filter, ArrowUpDown, Search } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
-// Import generated avatars (assuming they are available, otherwise use fallback)
+// Import generated avatars
 import avatar1 from "@assets/generated_images/professional_executive_portrait_man.png";
 import avatar2 from "@assets/generated_images/professional_executive_portrait_woman.png";
 import avatar3 from "@assets/generated_images/professional_executive_portrait_older_man.png";
 
-const AVATARS = [avatar1, avatar2, avatar3];
+const AVATARS = [avatar1, avatar2, avatar3, avatar2, avatar1]; // Mapping loosely to IDs
 
 export default function MarketplacePage() {
   const [selectedUser, setSelectedUser] = useState<typeof USERS[0] | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const { toast } = useToast();
 
   const handleSelectUser = (user: typeof USERS[0]) => {
     setSelectedUser(user);
     setIsOpen(true);
   };
+
+  const handleRequestInterview = () => {
+    setIsOpen(false);
+    toast({
+        title: "Request Sent",
+        description: `We've notified ${selectedUser?.name}. They will review your dossier shortly.`,
+        duration: 5000,
+    });
+  };
+
+  const handleFilter = () => {
+     toast({
+        title: "Filters",
+        description: "Filtering functionality would open a panel here.",
+    });
+  };
+
+  const handleSort = () => {
+    toast({
+       title: "Sort",
+       description: "Sorting functionality would apply here.",
+   });
+ };
 
   return (
     <Layout>
@@ -28,9 +54,21 @@ export default function MarketplacePage() {
             <h1 className="font-serif text-4xl text-primary mb-2">Marketplace</h1>
             <p className="text-muted-foreground text-sm">Curated fractional leadership.</p>
         </div>
-        <div className="flex gap-4">
-            <button className="text-sm text-muted-foreground hover:text-primary transition-colors">Filter</button>
-            <button className="text-sm text-muted-foreground hover:text-primary transition-colors">Sort</button>
+        <div className="flex gap-4 items-center">
+             <div className="relative mr-4">
+                <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <input 
+                    type="text" 
+                    placeholder="Search by role or skill..." 
+                    className="bg-transparent border-b border-stone py-2 pl-6 text-sm focus:border-primary outline-none min-w-[200px]" 
+                />
+            </div>
+            <button onClick={handleFilter} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors border border-stone px-4 py-2 hover:bg-surface">
+                <Filter className="w-3 h-3" /> Filter
+            </button>
+            <button onClick={handleSort} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors border border-stone px-4 py-2 hover:bg-surface">
+                <ArrowUpDown className="w-3 h-3" /> Sort
+            </button>
         </div>
       </header>
 
@@ -53,7 +91,7 @@ export default function MarketplacePage() {
                 >
                     <div>
                         <Avatar className="h-12 w-12 rounded-full border border-stone">
-                            <AvatarImage src={AVATARS[index % AVATARS.length]} className="grayscale group-hover:grayscale-0 transition-all duration-500" />
+                            <AvatarImage src={AVATARS[(user.id - 1) % AVATARS.length]} className="grayscale group-hover:grayscale-0 transition-all duration-500" />
                             <AvatarFallback>EX</AvatarFallback>
                         </Avatar>
                     </div>
@@ -80,7 +118,7 @@ export default function MarketplacePage() {
       </div>
 
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
-        <SheetContent className="w-full md:w-[50%] sm:max-w-[50%] border-l border-stone bg-canvas p-0 overflow-y-auto sm:rounded-none">
+        <SheetContent className="w-full md:w-[50%] sm:max-w-[50%] border-l border-stone bg-canvas p-0 overflow-y-auto sm:rounded-none shadow-[-20px_0_50px_rgba(0,0,0,0.05)]">
             {selectedUser && (
                 <div className="h-full flex flex-col">
                     <div className="p-12 flex-1">
@@ -91,7 +129,7 @@ export default function MarketplacePage() {
                                 <p className="text-lg text-muted-foreground font-light">{selectedUser.headline}</p>
                             </div>
                             <Avatar className="h-24 w-24 rounded-sm border border-stone">
-                                <AvatarImage src={AVATARS[USERS.indexOf(selectedUser) % AVATARS.length]} className="grayscale" />
+                                <AvatarImage src={AVATARS[(selectedUser.id - 1) % AVATARS.length]} className="grayscale" />
                                 <AvatarFallback>EX</AvatarFallback>
                             </Avatar>
                         </div>
@@ -116,6 +154,20 @@ export default function MarketplacePage() {
                                 </ul>
                             </section>
 
+                             <section>
+                                <h3 className="font-serif text-xl text-primary mb-4 pb-2 border-b border-stone">Details</h3>
+                                <div className="grid grid-cols-2 gap-y-6 gap-x-8">
+                                    <div>
+                                        <span className="block text-xs uppercase tracking-widest text-muted-foreground mb-1">Location</span>
+                                        <span className="text-sm text-primary">{selectedUser.location}</span>
+                                    </div>
+                                     <div>
+                                        <span className="block text-xs uppercase tracking-widest text-muted-foreground mb-1">Education</span>
+                                        <span className="text-sm text-primary">{selectedUser.education}</span>
+                                    </div>
+                                </div>
+                            </section>
+
                             <section>
                                 <h3 className="font-serif text-xl text-primary mb-4 pb-2 border-b border-stone">Terms</h3>
                                 <div className="grid grid-cols-2 gap-8">
@@ -125,16 +177,19 @@ export default function MarketplacePage() {
                                     </div>
                                     <div>
                                         <span className="block text-xs uppercase tracking-widest text-muted-foreground mb-1">Availability</span>
-                                        <span className="font-serif text-2xl text-primary">Immediate</span>
+                                        <span className="font-serif text-2xl text-primary">{selectedUser.availability}</span>
                                     </div>
                                 </div>
                             </section>
                         </div>
                     </div>
                     
-                    <div className="p-8 border-t border-stone bg-surface sticky bottom-0 w-full flex justify-between items-center">
+                    <div className="p-8 border-t border-stone bg-surface sticky bottom-0 w-full flex justify-between items-center z-10">
                         <span className="text-xs text-muted-foreground">Viewing Dossier #00{selectedUser.id}</span>
-                        <button className="bg-primary text-white px-8 py-4 text-xs tracking-widest uppercase hover:bg-primary/90 transition-colors">
+                        <button 
+                            onClick={handleRequestInterview}
+                            className="bg-primary text-white px-8 py-4 text-xs tracking-widest uppercase hover:bg-primary/90 transition-colors active:scale-[0.98] transform"
+                        >
                             Request Interview
                         </button>
                     </div>

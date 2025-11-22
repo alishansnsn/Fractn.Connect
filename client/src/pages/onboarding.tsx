@@ -1,14 +1,24 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { Slider } from "@/components/ui/slider";
+import { useToast } from "@/hooks/use-toast";
 
 export default function OnboardingPage() {
   const [_, setLocation] = useLocation();
+  const { toast } = useToast();
   const [rate, setRate] = useState([5000]);
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLocation("/dashboard");
+    toast({
+        title: "Profile Created",
+        description: "Your ledger has been updated. Welcome to fractn.",
+    });
+    
+    // Simulate delay for effect
+    setTimeout(() => {
+        setLocation("/dashboard");
+    }, 1000);
   };
 
   return (
@@ -25,12 +35,14 @@ export default function OnboardingPage() {
                 <input 
                     type="text" 
                     placeholder="Your Name" 
+                    required
                     className="bg-transparent border-b border-stone focus:border-primary outline-none min-w-[200px] text-primary placeholder:text-muted-foreground/50 text-center mx-2"
                 />
                 <span>, a senior executive with </span>
                 <input 
                     type="number" 
                     placeholder="10" 
+                    required
                     className="bg-transparent border-b border-stone focus:border-primary outline-none w-[80px] text-primary placeholder:text-muted-foreground/50 text-center mx-2"
                 />
                 <span> years of experience. I specialize in </span>
@@ -46,6 +58,7 @@ export default function OnboardingPage() {
                 <input 
                     type="text" 
                     placeholder="City, Country" 
+                    required
                     className="bg-transparent border-b border-stone focus:border-primary outline-none min-w-[200px] text-primary placeholder:text-muted-foreground/50 text-center mx-2"
                 />
                 <span>.</span>
@@ -59,6 +72,7 @@ export default function OnboardingPage() {
                             <span className="font-serif text-4xl text-primary">$</span>
                             <input 
                                 type="number" 
+                                required
                                 className="font-serif text-4xl text-primary bg-transparent outline-none w-[140px]"
                                 placeholder="5,000"
                             />

@@ -9,6 +9,18 @@ import OnboardingPage from "@/pages/onboarding";
 import DashboardPage from "@/pages/dashboard";
 import MarketplacePage from "@/pages/marketplace";
 import ContractsPage from "@/pages/contracts";
+import MessagesPage from "@/pages/messages";
+import SettingsPage from "@/pages/settings";
+
+// Placeholder for Documents page since user asked for sidebar items to be functional
+function DocumentsPage() {
+    return (
+        <div className="p-20 text-center">
+            <h1 className="text-2xl font-serif mb-4">Documents Repository</h1>
+            <p className="text-muted-foreground">Coming soon.</p>
+        </div>
+    );
+}
 
 function Router() {
   return (
@@ -18,6 +30,9 @@ function Router() {
       <Route path="/dashboard" component={DashboardPage} />
       <Route path="/marketplace" component={MarketplacePage} />
       <Route path="/contracts" component={ContractsPage} />
+      <Route path="/messages" component={MessagesPage} />
+      <Route path="/documents" component={DocumentsPage} />
+      <Route path="/settings" component={SettingsPage} />
       <Route component={NotFound} />
     </Switch>
   );
